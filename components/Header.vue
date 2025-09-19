@@ -56,6 +56,9 @@ const bannerStore = useBannerStore()
         display: flex;
         align-items: center;
         gap: 20px;
+        @media (max-width: $mobile-width) {
+          display: none;
+        }
       }
       &-room {
         display: flex;

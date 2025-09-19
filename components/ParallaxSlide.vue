@@ -1,15 +1,3 @@
-<template>
-  <div class="parallax-slide" :style="{ left: slidePosition + 'vw' }">
-    <div
-        class="parallax-image"
-        :style="{
-        backgroundImage: `url(${imageSrc})`,
-        transform: `translateX(${imageOffset}px)`,
-      }"
-    />
-  </div>
-</template>
-
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, reactive } from 'vue'
 import { gsap } from 'gsap'
@@ -56,6 +44,17 @@ onMounted(() => {
 })
 </script>
 
+<template>
+  <div class="parallax-slide" :style="{ left: slidePosition + 'vw' }">
+    <div
+        class="parallax-image"
+        :style="{
+        backgroundImage: `url(${imageSrc})`,
+        transform: `translateX(${imageOffset}px)`,
+      }"
+    />
+  </div>
+</template>
 <style scoped>
 .parallax-slide {
   position: absolute;
