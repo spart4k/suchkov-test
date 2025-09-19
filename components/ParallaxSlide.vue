@@ -12,7 +12,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, reactive } from 'vue'
-import {gsap} from 'gsap'
+import { gsap } from 'gsap'
 
 const props = defineProps<{
   imageSrc: string
@@ -20,15 +20,11 @@ const props = defineProps<{
   duration?: number
 }>()
 
-// 🚫 Убираем отдельные ref для анимации — будем использовать reactive
 const state = reactive({
   slidePosition: -20,
-  slideWidth: 0,
 })
 
-// ✅ Эти ref нужны только для шаблона — они будут синхронизированы с state
 const slidePosition = computed(() => state.slidePosition)
-const slideWidth = computed(() => state.slideWidth)
 
 const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1920)
 const parallaxFactor = 1
@@ -43,17 +39,12 @@ onMounted(() => {
   const duration = (props.duration || 2500) / 1000
   const delay = (props.delay || 0) / 1000
 
-  // ✅ АНИМИРУЕМ REACTIVE ОБЪЕКТ — GSAP ЛЮБИТ ЕГО!
   animation = gsap.to(state, {
-    slidePosition: 100, // от -20 → 100
-    slideWidth: 20,     // от 0 → 20
+    slidePosition: 100,
+    slideWidth: 20,
     duration,
     ease: 'none',
     delay,
-    onUpdate: () => {
-      // Не нужно ничего делать — state уже реактивный!
-      // computed() автоматически обновят слайд
-    },
   })
 
   const tickerCleanup = gsap.ticker.add(() => {})
@@ -67,7 +58,7 @@ onMounted(() => {
 
 <style scoped>
 .parallax-slide {
-  position: fixed;
+  position: absolute;
   top: 0;
   width: 20vw;
   height: 100vh;
